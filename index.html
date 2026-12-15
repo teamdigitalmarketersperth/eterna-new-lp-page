@@ -282,52 +282,79 @@
         </div>
       </section>
       <section class="split end" aria-labelledby="consultation-title">
-        <img src="assets/411-840.webp" loading="lazy" width="1399" height="1124"
-          srcset="assets/411-640.webp 640w, assets/411-840.webp 840w, assets/411.webp 1399w"
-          sizes="(max-width: 739px) 100vw, 45vw"
-          alt="Clinician reviewing facial imaging with a client at Eterna" />
-        <div id="consultation-form" tabindex="-1">
+        <div class="clinic">
+          <img src="assets/411-840.webp" loading="lazy" width="1399" height="1124"
+            srcset="assets/411-640.webp 640w, assets/411-840.webp 840w, assets/411.webp 1399w"
+            sizes="(max-width: 739px) 100vw, 45vw"
+            alt="Clinician reviewing facial imaging with a client at Eterna" />
           <h2 id="consultation-title">Let’s Talk About <span>Your Skin.</span></h2>
-          <p>Tell us about your skin goals and our team will be in touch to discuss your consultation.</p>
-          <form method="post">
-            <div>
-              <label for="name">Name</label>
-              <input id="name" name="name" autocomplete="name" placeholder="Your full name"
-                required pattern=".*\S.*" aria-describedby="name-error" />
-              <div class="error" id="name-error"></div>
+          <p>Tell us about your skin goals and our team will be in touch to arrange your complimentary consultation.</p>
+          <address>
+            Shop 6, Kings Arcade, King St<br />Grafton NSW 2460<br />
+            <a href="tel:+61266019193">(02) 6601 9193</a><br />
+            <a href="mailto:bookings@eternaaesthetique.com.au">bookings@eternaaesthetique.com.au</a>
+          </address>
+        </div>
+        <div id="consultation-form" tabindex="-1">
+          <form method="post" aria-labelledby="consultation-title">
+            <div class="contact">
+              <label for="firstName">First Name *</label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name"
+                required aria-describedby="firstName-error" />
+              <div class="error" id="firstName-error"></div>
             </div>
-            <div>
-              <label for="email">Email</label>
-              <input id="email" type="email" name="email" autocomplete="email" placeholder="Your email address"
-                required pattern=".+@.+[.].+" aria-describedby="email-error" />
+            <div class="contact">
+              <label for="lastName">Last Name *</label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name"
+                required aria-describedby="lastName-error" />
+              <div class="error" id="lastName-error"></div>
+            </div>
+            <div class="contact">
+              <label for="phone">Phone *</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel"
+                required aria-describedby="phone-error" />
+              <div class="error" id="phone-error"></div>
+            </div>
+            <div class="contact">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" autocomplete="email"
+                required aria-describedby="email-error" />
               <div class="error" id="email-error"></div>
             </div>
-            <div class="wide">
-              <label for="service">Services</label>
-              <select id="service" name="service" required aria-describedby="service-error">
-                <option value="">Select a service</option>
-                <option>Cutera Xeo+</option>
-                <option>Ultherapy PRIME®</option>
-                <option>UltraLux Pro</option>
-                <option>MediLux</option>
-                <option>HydroLux</option>
-                <option>Observ 520x</option>
-                <option>Facial Ageing Consultation</option>
-                <option>Skin Repair Consultation</option>
-                <option>Plan Your Aesthetic Journey</option>
-                <option>Not Sure – I Need Guidance</option>
-              </select>
-              <div class="error" id="service-error"></div>
-            </div>
-            <div class="wide">
-              <label for="message">Message (optional)</label>
-              <textarea id="message" name="message" rows="3" placeholder="How can we help you?"
-                aria-describedby="privacy"></textarea>
-            </div>
-            <div id="privacy" class="wide">Please avoid sharing sensitive medical information.
+            <fieldset>
+              <legend>What are your skin concerns?</legend>
+              <label><input type="radio" name="concern" value="Rosacea &amp; redness" />Rosacea &amp; redness</label>
+              <label><input type="radio" name="concern" value="Pigmentation" />Pigmentation</label>
+              <label><input type="radio" name="concern" value="Sun damage &amp; sunspots" />Sun damage &amp; sunspots</label>
+              <label><input type="radio" name="concern" value="Melasma" />Melasma</label>
+              <label><input type="radio" name="concern" value="Fine lines" />Fine lines</label>
+              <label><input type="radio" name="concern" value="Acne &amp; congestion" />Acne &amp; congestion</label>
+              <label><input type="radio" name="concern" value="Acne scarring" />Acne scarring</label>
+              <label><input type="radio" name="concern" value="Broken capillaries" />Broken capillaries</label>
+              <label><input type="radio" name="concern" value="Dull or dehydrated skin" />Dull or dehydrated skin</label>
+              <label><input type="radio" name="concern" value="Sagging skin" />Sagging skin</label>
+              <label><input type="radio" name="concern" value="Unwanted hair" />Unwanted hair</label>
+              <label><input type="radio" name="concern" value="Tattoo removal" />Tattoo removal</label>
+              <label><input type="radio" name="concern" value="Not sure - I'd like to discuss" />Not sure - I'd like to discuss</label>
+            </fieldset>
+            <fieldset>
+              <legend>Have you had a treatment with us before?</legend>
+              <label><input type="radio" name="previousTreatment" value="Yes" />Yes</label>
+              <label><input type="radio" name="previousTreatment" value="No" />No</label>
+            </fieldset>
+            <fieldset>
+              <legend>Are you able to travel to Shop 6, Kings Arcade, King St, Grafton NSW 2460 for your consultation?</legend>
+              <label><input type="radio" name="travel" value="Yes" />Yes</label>
+              <label><input type="radio" name="travel" value="No" />No</label>
+            </fieldset>
+            <div class="consents">
+              <label><input type="checkbox" name="appointmentSms" />
+                By checking this box, I consent to receive non-marketing text messages from Eterna Aesthétique about my enquiry and appointments. Reply STOP to opt out.</label>
+              <label><input type="checkbox" name="marketingSms" />
+                By checking this box, I consent to receive marketing and promotional messages, including special offers and news, from Eterna Aesthétique. Reply STOP to opt out.</label>
               <a href="https://eternaaesthetique.com.au/privacy-policy/">Privacy Policy</a>
             </div>
-            <button class="pill wide" disabled>Submit Enquiry</button>
+            <button type="submit" class="pill" disabled>BOOK YOUR COMPLIMENTARY CONSULTATION</button>
           </form>
           <div role="status">Online enquiries are currently unavailable. Please book directly below.</div>
           <p class="booking"><a href="https://eternaaesthetique.com.au/booking-appointment/">Book an appointment directly</a></p>

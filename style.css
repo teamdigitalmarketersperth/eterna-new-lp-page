@@ -245,217 +245,119 @@ li p {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
-.end {
-  background: var(--cream);
+.split.end {
+  background: var(--beige);
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: 5vw;
 }
-.end > img {
-  height: 100%;
-  min-height: 0;
+.clinic {
+  position: sticky;
+  top: 24px;
+}
+.clinic img {
+  width: 100%;
+  height: clamp(240px, 40svh, 500px);
   object-fit: cover;
-  object-position: 58% center;
+  border-radius: 18px;
+  margin-bottom: 32px;
+}
+.clinic p { margin-top: 16px; }
+.clinic address {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #75784266;
+  font: inherit;
+  overflow-wrap: anywhere;
 }
 #consultation-form {
-  min-width: 0;
-  scroll-margin-top: 20px;
-  outline: none;
+  background: var(--white);
+  padding: clamp(20px, 3vw, 48px);
+  border-radius: 20px;
+  scroll-margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.5;
 }
-.end p { margin-top: 16px; }
-.end form {
+.end form:not([hidden]) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 28px;
-  font-size: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
-.end form[hidden] { display: none; }
-.wide { grid-column: 1 / -1; min-width: 0; }
-.end label { font-weight: 500; }
-.end :is(input, select, textarea) {
+.contact label, .end legend { font-weight: 500; }
+.contact input {
   display: block;
   margin-top: 6px;
   width: 100%;
-  padding: 13px 15px;
+  padding: 12px 14px;
   border: 1px solid #89886f;
-  border-radius: 16px;
-  color: var(--black);
+  border-radius: 12px;
   background: var(--ivory);
-  font: 16px/1.5 Inter, Arial, sans-serif;
-  scroll-margin-block: 24px;
+  color: inherit;
+  font: inherit;
 }
-.end textarea { resize: vertical; }
-.end ::placeholder, .end select:invalid { color: #656255; opacity: 1; }
+.end fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 8px 0 0;
+}
+.end legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 18px;
+  letter-spacing: -.02em;
+}
+.end :is(fieldset, .consents) label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.end :is([type=radio], [type=checkbox]) {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  accent-color: var(--olive);
+}
+.consents {
+  border-top: 1px solid var(--beige);
+  padding-top: 12px;
+  font-size: 15px;
+}
 .end :focus-visible { outline-color: var(--ink); }
+.end input { scroll-margin-block: 48px; }
 .end [aria-invalid] { border-color: #903b29; }
-.error { color: #903b29; }
-.end button { height: 54px; cursor: pointer; }
-.end button:disabled { cursor: default; background: var(--ink); }
+.error { color: #903b29; font-size: 14px; }
+.end button {
+  width: 100%;
+  min-height: 56px;
+  padding: 16px;
+  background: var(--olive);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.end button:hover { background: var(--ink); }
+.end button:disabled { cursor: default; }
 .end a { color: var(--ink); }
 .end [role=status], .end .booking {
+  margin-top: 16px;
+  max-width: none;
   font-size: 14px;
   text-align: center;
-  max-width: none;
-  margin-top: 14px;
 }
 .end [role=status]:empty { margin: 0; }
 .end form[hidden] + div { font-size: 18px; text-align: left; }
-@media (max-width: 939px) {
-  .end form { grid-template-columns: 100%; }
-  .end > img { height: auto; align-self: start; }
+@media (max-height: 760px) {
+  .clinic { position: static; }
 }
-footer {
-  padding: var(--space) var(--edge);
-}
-.split,
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 7vw;
-}
-.hero {
-  padding: 0;
-  gap: 0;
-  background: var(--cream);
-  min-height: 74vh;
-  min-height: clamp(570px, 74svh, 820px);
-}
-.hero div:first-child {
-  padding: 54px 2vw 54px min(12vw, var(--edge));
-}
-.hero img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  position: absolute;
-}
-figure {
-  position: relative;
-  align-self: stretch;
-  margin: 0;
-}
-h1,
-h2,
-h3,
-summary {
-  margin: 0;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-h1 {
-  font-size: clamp(40px, 4.4vw, 67px);
-}
-h2 {
-  font-size: clamp(33px, 3.55vw, 54px);
-}
-h3,
-span,
-.tech summary {
-  font-family: "Libre Caslon Text", Georgia, serif;
-  letter-spacing: -0.035em;
-}
-span {
-  display: block;
-  color: var(--ink);
-}
-h3,
-.tech summary {
-  font-size: clamp(23px, 2vw, 32px);
-}
-small {
-  display: block;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 22px;
-}
-p {
-  text-wrap: pretty;
-  max-width: 52ch;
-  margin: 22px 0 0;
-}
-.actions,
-section > .pill,
-div > p + .pill {
-  margin-top: 32px;
-}
-.white {
-  background: white;
-}
-.split > img {
-  border-radius: 18px;
-  width: 100%;
-}
-details {
-  border-bottom: 1px solid #231f2033;
-}
-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  cursor: pointer;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  padding: 21px 0;
-  line-height: 1.4;
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary:after {
-  content: "+";
-  font: 24px Arial;
-  color: var(--ink);
-}
-details[open] summary:after {
-  content: "−";
-}
-details p {
-  margin: 0 0 22px;
-}
-.tech {
-  background: var(--cream);
-  align-items: start;
-}
-.tech img {
-  width: 100%;
-  margin-bottom: 24px;
-}
-ol {
-  padding: 0;
-  counter-reset: step;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 3vw;
-  margin: 52px 0 0;
-}
-li:before {
-  counter-increment: step;
-  content: counter(step, decimal-leading-zero);
-  display: block;
-  color: var(--ink);
-  margin-bottom: 16px;
-}
-li p {
-  margin-top: 12px;
-}
-.end {
-  background: var(--ink);
-  color: white;
-}
-.end .pill {
-  background: var(--ivory);
-  color: var(--ink);
-  justify-self: end;
-}
-.end .pill:hover {
-  background: var(--light);
+@media (max-width: 739px) {
+  .split.end { grid-template-columns: 100%; gap: 32px; }
+  .clinic { position: static; }
+  .clinic img { height: auto; margin-bottom: 24px; }
 }
 footer {
   display: flex;
