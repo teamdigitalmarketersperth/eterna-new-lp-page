@@ -175,14 +175,14 @@ h3 {
 }
 @media (min-width: 740px) and (max-width: 799px) {
   h1 { width: calc(100% + 12px); }
-  .hero + .split h2 em { display: inline; }
+  #consultation-form + .split h2 em { display: inline; }
   .founder h2 { width: calc(100% + 12px); }
 }
 @media (min-width: 740px) and (max-width: 765px) {
   h1 em { font-size: .96em; }
 }
 @media (max-width: 359px) {
-  :is(.hero + .split, .guidance, .wrap:has(#chips)) h2 em { display: inline; }
+  :is(#consultation-form + .split, .guidance, .wrap:has(#chips)) h2 em { display: inline; }
 }
 @media (max-width: 739px) {
   h1 { font-size: clamp(36px, 9.6vw, 42px); }
